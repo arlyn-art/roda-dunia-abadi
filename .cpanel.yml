@@ -11,9 +11,10 @@ deployment:
     - /bin/cp -rf public/vendor/* $PUBLICPATH/vendor
     # Make img directory available in public path
     # if the img directory exists in the public path, copy it to the public path
-    - if [ -d "$PUBLICPATH/img" ]; then /bin/cp -rf $DEPLOYPATH/public/img $PUBLICPATH/img; fi
-    - if [ -d "$PUBLICPATH/css" ]; then /bin/cp -rf $DEPLOYPATH/public/css $PUBLICPATH/css; fi
-    - if [ -d "$PUBLICPATH/js" ]; then /bin/cp -rf $DEPLOYPATH/public/js $PUBLICPATH/js; fi
+    # else, create the directory in the public path
+    - if [ -d "$PUBLICPATH/img" ]; then /bin/cp -rf $DEPLOYPATH/public/img $PUBLICPATH/img; else /bin/mkdir -p $PUBLICPATH/img; /bin/cp -rf $DEPLOYPATH/public/img $PUBLICPATH/img; fi
+    - if [ -d "$PUBLICPATH/css" ]; then /bin/cp -rf $DEPLOYPATH/public/css $PUBLICPATH/css; else /bin/mkdir -p $PUBLICPATH/css; /bin/cp -rf $DEPLOYPATH/public/css $PUBLICPATH/css; fi
+    - if [ -d "$PUBLICPATH/js" ]; then /bin/cp -rf $DEPLOYPATH/public/js $PUBLICPATH/js; else /bin/mkdir -p $PUBLICPATH/js; /bin/cp -rf $DEPLOYPATH/public/js $PUBLICPATH/js; fi
     - if [ -f "$PUBLICPATH/favicon.ico" ]; then /bin/cp -rf $DEPLOYPATH/public/favicon.ico $PUBLICPATH/favicon.ico; fi
     - /bin/rm -rf $DEPLOYPATH/.git
     - /bin/rm -rf $DEPLOYPATH/.deploy.json
