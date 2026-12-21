@@ -1,0 +1,31 @@
+---
+deployment:
+  tasks:
+    - export PUBLICPATH=/home/rodaduni/public_html
+    - export DEPLOYPATH=/home/rodaduni/web_folder/rodaduni
+    - export COMPOSER_PATH=~/bin/composer
+    - export PHP_PATH=/usr/local/bin/php
+    - /bin/cp -R * $DEPLOYPATH
+    - $PHP_PATH $COMPOSER_PATH update --working-dir=$DEPLOYPATH --no-dev
+    - /bin/cp -rf public/vendor/* $DEPLOYPATH/public/vendor
+    - /bin/cp -rf public/vendor/* $PUBLICPATH/vendor
+    # Make img directory available in public path
+    # if the img directory exists in the public path, copy it to the public path
+    - if [ -d "$PUBLICPATH/img" ]; then /bin/cp -rf $DEPLOYPATH/public/img $PUBLICPATH/img; fi
+    - /bin/rm -rf $DEPLOYPATH/.git
+    - /bin/rm -rf $DEPLOYPATH/.deploy.json
+    - /bin/rm -rf $DEPLOYPATH/.editorconfig
+    - /bin/rm -rf $DEPLOYPATH/.cpanel.yml
+    - /bin/rm -rf $DEPLOYPATH/.gitignore
+    - /bin/rm -rf $DEPLOYPATH/.npmrc
+    - /bin/rm -rf $DEPLOYPATH/boost.json
+    - /bin/rm -rf $DEPLOYPATH/README.md
+    - /bin/cp -rf $DEPLOYPATH/public/css $PUBLICPATH/css
+    - /bin/cp -rf $DEPLOYPATH/public/js $PUBLICPATH/js
+    - /bin/cp -rf $DEPLOYPATH/public/sitemap.xml $PUBLICPATH/sitemap.xml
+    - /bin/cp -rf $DEPLOYPATH/public/img $PUBLICPATH/img
+    - /bin/cp -rf $DEPLOYPATH/public/fonts $PUBLICPATH/fonts
+    - /bin/cp -rf $DEPLOYPATH/public/favicon.ico $PUBLICPATH/favicon.ico
+    - /bin/cp -rf $DEPLOYPATH/public/robots.txt $PUBLICPATH/robots.txt
+    - /bin/cp -rf $DEPLOYPATH/public/llms-full.txt $PUBLICPATH/llms-full.txt
+    - /bin/cp -rf $DEPLOYPATH/public/llms.txt $PUBLICPATH/llms.txt
