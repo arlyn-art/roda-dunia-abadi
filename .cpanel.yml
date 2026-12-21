@@ -12,6 +12,9 @@ deployment:
     # Make img directory available in public path
     # if the img directory exists in the public path, copy it to the public path
     - if [ -d "$PUBLICPATH/img" ]; then /bin/cp -rf $DEPLOYPATH/public/img $PUBLICPATH/img; fi
+    - if [ -d "$PUBLICPATH/css" ]; then /bin/cp -rf $DEPLOYPATH/public/css $PUBLICPATH/css; fi
+    - if [ -d "$PUBLICPATH/js" ]; then /bin/cp -rf $DEPLOYPATH/public/js $PUBLICPATH/js; fi
+    - if [ -f "$PUBLICPATH/favicon.ico" ]; then /bin/cp -rf $DEPLOYPATH/public/favicon.ico $PUBLICPATH/favicon.ico; fi
     - /bin/rm -rf $DEPLOYPATH/.git
     - /bin/rm -rf $DEPLOYPATH/.deploy.json
     - /bin/rm -rf $DEPLOYPATH/.editorconfig
