@@ -28,6 +28,15 @@
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
+    @production
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5BZTLD9P"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
+    @endproduction
+
     {{-- Google Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +53,7 @@
 >
     @include('partials.nav')
 
-    <main class="flex-grow md:pt-0 pt-16">
+    <main class="flex-grow pt-16 md:pt-0">
         @yield('content')
     </main>
 
