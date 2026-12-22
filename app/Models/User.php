@@ -7,11 +7,26 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        if (app()->environment('production')) {
+            // email domain must be same with env APP_URL domain
+            $appUrlDomain = parse_url(config('app.url'), PHP_URL_HOST);
+            $userEmailDomain = substr(strrchr($this->email, "@"), 1);
+            if ($userEmailDomain !== $appUrlDomain) {
+                return false;
+            }
+        }
+        return true;
+    }
 
     /**
      * The attributes that are mass assignable.
